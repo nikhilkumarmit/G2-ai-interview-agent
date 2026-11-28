@@ -1,13 +1,68 @@
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-.venv/
-__pycache__/
-*.py[cod]
-.DS_Store
-sessions/
-*.mp3
-*.py.save
-backup_before_voice/
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
 
-data/
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+**/.venv/
+venv/
+env/
+
+# Node and frontend builds
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+dist-ssr/
+
+# Uploaded documents and user data
+backend/uploads/*
+!backend/uploads/.gitkeep
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Backups
+backup_*/
+backup*/
+**/backup_*/
+**/backup*/
+
+# Archives and generated files
+*.zip
+*.log
+*.tmp
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials and certificates
+*.pem
+*.key
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep empty upload-folder placeholders
+!backend/uploads/.gitkeep
+!**/uploads/.gitkeep

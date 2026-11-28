@@ -1,0 +1,42 @@
+
+# FastAPI backend
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+aiofiles
+
+# Groq LLM
+groq
+
+# PostgreSQL database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# LangChain and RAG
+langchain
+langchain-core
+langchain-text-splitters
+langchain-groq
+langchain-chroma
+langchain-huggingface
+
+# Embeddings and vector database
+sentence-transformers
+chromadb
+
+# Document processing
+pypdf
+python-docx
+
+# Pipecat voice agent
+pipecat-ai[groq,runner,silero,webrtc]
+
+# Testing and code quality
+pytest
+pytest-asyncio
+ruff

@@ -1,0 +1,51 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: interview-coach-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-interview_coach}
+      POSTGRES_USER: ${POSTGRES_USER:-interview_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password_change_me}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - interview_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-interview_user} -d ${POSTGRES_DB:-interview_coach}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  chromadb:
+    image: chromadb/chroma:1.5.3
+    container_name: interview-coach-chroma
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - chroma_data:/data
+
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -f
+        - http://localhost:8000/api/v2/heartbeat
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  interview_postgres_data:
+  chroma_data:
